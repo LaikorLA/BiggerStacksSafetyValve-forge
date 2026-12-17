@@ -135,7 +135,13 @@ public final class RuntimeConfig {
             Files.createDirectories(parent);
         }
 
-        Path tmp = abs.resolveSibling(abs.getFileName() + ".tmp");
+        // Correção: o arquivo temporário agora mantém a extensão .toml no final
+        String fileName = abs.getFileName().toString();
+        String tmpName = fileName.endsWith(".toml")
+                ? fileName.substring(0, fileName.length() - ".toml".length()) + ".tmp.toml"
+                : fileName + ".tmp.toml";
+        Path tmp = abs.resolveSibling(tmpName);
+
         try {
             try (CommentedFileConfig config = open(tmp)) {
                 config.setComment(KEY, COMMENT);
